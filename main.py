@@ -831,7 +831,7 @@ for i, item in enumerate(filtered_data):
                 today_xbase += 39750000
                 x_count += 39750000
             else:
-                cn.choose_zairyou_no(msp, item, offset_x=x_count + 19900000, offset_y=y_count+15000000)
+                cn.choose_zairyou_no(msp, item, offset_x=x_count + 15050000, offset_y=y_count+15000000)
                 cn.gx_tyokkann_ba(msp, offset_x=x_count, offset_y=y_count)
                 msp.add_text("直", dxfattribs={
                 'insert': (x_count + 12000000, y_count - 8000000),
@@ -846,7 +846,7 @@ for i, item in enumerate(filtered_data):
                 msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
                 msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
                 msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
-                cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
+                cn.flat_line1(msp, item, offset_x=x_count-21350000, offset_y=y_count - y_count - 61000000)
         elif item['方向'] == 'AB':
             if today_count == 0:
                 cn.gx_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
@@ -854,10 +854,10 @@ for i, item in enumerate(filtered_data):
                 today_xbase += 39750000
                 x_count += 39750000
             else:
-                cn.choose_zairyou_no(msp, item, offset_x=x_count + 19900000, offset_y=y_count+15000000)
+                cn.choose_zairyou_no(msp, item, offset_x=x_count + 23600000, offset_y=y_count+15000000)
                 cn.gx_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
                 msp.add_text("直", dxfattribs={
-                'insert': (x_count + 12000000, y_count - 8000000),
+                'insert': (x_count + 20500000, y_count - 8000000),
                 'height': 6000000,
     })
                 first_x = x_count
@@ -869,7 +869,7 @@ for i, item in enumerate(filtered_data):
                 msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
                 msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
                 msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
-                cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
+                cn.flat_line1(msp, item, offset_x=x_count-21400000, offset_y=y_count - y_count - 61000000)
 
     elif (
         'GX形' in name
@@ -2209,6 +2209,120 @@ for i, item in enumerate(filtered_data):
                 msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
                 cn.flat_line1(msp, item, offset_x=x_count-17800000, offset_y=y_count - y_count - 61000000)
                 cn.flat_line2(msp, item, offset_x=x_count-2400000, offset_y=y_count - y_count - 61000000)
+
+    elif (
+        'GX形' in name
+        and '二受T字管' in name
+    ):
+        if item['方向'] == 'SA':
+            cn.choose_zairyou_no(msp, item, offset_x=x_count + 8500000, offset_y=y_count+18000000)
+            cn.gx_niuke_tyouji_sa(msp,offset_x=x_count, offset_y=y_count)
+            cn.name(msp, item, offset_x=x_count - 77000000, offset_y=y_count - y_count + 13500000 * y_offsetcount)
+            first_x = x_count
+            x_count += 19500000
+            y_offsetcount += 1
+            today_count += 1
+            second_x = x_count
+            flat_sum += item['水平距離']
+            haikann_sum += item['配管長']
+            msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+            msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+            msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+            cn.flat_line1(msp, item, offset_x=x_count - 9750000, offset_y=y_count - y_count - 61000000)
+            if item['水平距離'] == item['配管長']:
+                pass
+            else:
+                cn.haikann_line1(msp, item, offset_x=x_count-19500000, offset_y=y_count - y_count - 54500000)  
+        elif item['方向'] == 'AE':
+            if today_count == 0:
+                cn.gx_niuke_tyouji_ae(msp, offset_x=x_count, offset_y=y_count)
+                x_count += 19500000
+                today_count += 1
+                today_xbase += 19500000
+            else:
+                cn.choose_zairyou_no(msp, item, offset_x=x_count + 9750000, offset_y=y_count + 15000000)
+                cn.name_sokutenn(msp, item, route_name, offset_x=x_count - 104000000, offset_y=y_count - y_count + 13500000 * y_offsetcount)
+                cn.gx_niuke_tyouji_ae(msp, offset_x=x_count, offset_y=y_count)
+                first_x = x_count
+                x_count += 19500000
+                y_offsetcount += 1
+                today_count += 1
+                second_x = x_count
+                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+                cn.flat_line1(msp, item, offset_x=x_count - 9800000, offset_y=y_count - y_count - 61000000)
+        elif item['方向'] == 'AA':
+            if today_count == 0:
+                cn.pe_t_ryouuke_aa(msp, offset_x=x_count, offset_y=y_count)
+                x_count += 20000000
+                today_count += 1
+                today_xbase += 20000000
+            else:
+                cn.choose_zairyou_no(msp, item, offset_x=x_count + 10000000, offset_y=y_count + 15000000)
+                cn.name_sokutenn(msp, item, route_name, offset_x=x_count - 104000000, offset_y=y_count - y_count + 13500000 * y_offsetcount)
+                cn.pe_t_ryouuke_aa(msp, offset_x=x_count, offset_y=y_count)
+                first_x = x_count
+                x_count += 20000000
+                y_offsetcount += 1
+                today_count += 1
+                second_x = x_count
+                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+                msp.add_line((second_x - 10000000, y_count - y_count - 45000000), (second_x - 10000000, y_count - y_count - 61000000))
+                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+                cn.flat_line1(msp, item, offset_x=x_count-15000000, offset_y=y_count - y_count - 61000000)
+                cn.flat_line2(msp, item, offset_x=x_count-5000000, offset_y=y_count - y_count - 61000000)
+        elif item['方向'] == 'AB':
+            if today_count == 0:
+                cn.gx_niuke_tyouji_ab(msp, offset_x=x_count, offset_y=y_count)
+                x_count += 27500000
+                today_count += 1
+                today_xbase += 27500000
+            else:
+                cn.choose_zairyou_no(msp, item, offset_x=x_count + 19500000, offset_y=y_count + 24500000)
+                cn.name_sokutenn(msp, item, route_name, offset_x=x_count - 90000000, offset_y=y_count - y_count + 13500000 * y_offsetcount)
+                cn.gx_niuke_tyouji_ab(msp, offset_x=x_count, offset_y=y_count)
+                first_x = x_count
+                x_count += 27500000
+                y_offsetcount += 1
+                today_count += 1
+                second_x = x_count
+                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+                msp.add_line((second_x - 17500000, y_count - y_count - 45000000), (second_x - 17500000, y_count - y_count - 61000000))
+                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+                cn.flat_line1(msp, item, offset_x=x_count-22500000, offset_y=y_count - y_count - 61000000)
+                cn.flat_line2(msp, item, offset_x=x_count-8800000, offset_y=y_count - y_count - 61000000)
+        elif item['方向'] == 'BA':
+            if today_count == 0:
+                cn.gx_niuke_tyouji_ba(msp, offset_x=x_count, offset_y=y_count)
+                x_count += 27500000
+                today_count += 1
+                today_xbase += 27500000
+            else:
+                cn.choose_zairyou_no(msp, item, offset_x=x_count + 8000000, offset_y=y_count + 24500000)
+                cn.name_sokutenn(msp, item, route_name, offset_x=x_count - 90000000, offset_y=y_count - y_count + 13500000 * y_offsetcount)
+                cn.gx_niuke_tyouji_ba(msp, offset_x=x_count, offset_y=y_count)
+                first_x = x_count
+                x_count += 27500000
+                y_offsetcount += 1
+                today_count += 1
+                second_x = x_count
+                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+                msp.add_line((second_x - 10000000, y_count - y_count - 45000000), (second_x - 10000000, y_count - y_count - 61000000))
+                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+                cn.flat_line1(msp, item, offset_x=x_count-18800000, offset_y=y_count - y_count - 61000000)
+                cn.flat_line2(msp, item, offset_x=x_count-5050000, offset_y=y_count - y_count - 61000000)
 
 #ポリエチレン管
     elif (

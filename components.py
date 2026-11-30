@@ -462,6 +462,46 @@ def gx_niuke_tyouji_ba(msp, offset_x=0, offset_y=0):
     msp.add_line((base_x + 22950000, base_y + 10000000), (base_x + 22950000, base_y - 10000000))
     msp.add_line((base_x + 24650000, base_y + 10000000), (base_x + 24650000, base_y - 10000000))
 
+#二受T字管SA
+def gx_niuke_tyouji_sa(msp, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+    #起点部円
+    msp.add_circle(center=(base_x, base_y), radius=2500000)
+    #直部分
+    msp.add_line((base_x + 2500000, base_y), (base_x + 5000000, base_y))
+    #受け口上
+    msp.add_line((base_x + 5000000, base_y), (base_x + 12000000, base_y + 7000000))
+    msp.add_line((base_x + 12000000, base_y + 7000000), (base_x + 19500000, base_y + 7000000))
+    #受け口下
+    msp.add_line((base_x + 5000000, base_y), (base_x + 12000000, base_y - 7000000))
+    msp.add_line((base_x + 12000000, base_y - 7000000), (base_x + 19500000, base_y - 7000000))
+    #受け口円
+    msp.add_circle(center=(base_x + 15750000, base_y), radius=2500000)
+    #受け口中
+    msp.add_line((base_x + 14950000, base_y + 10000000), (base_x + 14950000, base_y - 10000000))
+    msp.add_line((base_x + 16650000, base_y + 10000000), (base_x + 16650000, base_y - 10000000))
+
+#二受T字管AE
+def gx_niuke_tyouji_ae(msp, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+    #上受け口
+    msp.add_line((base_x, base_y + 7000000), (base_x + 7500000, base_y + 7000000))
+    msp.add_line((base_x + 7500000, base_y + 7000000), (base_x + 14500000, base_y))
+    #下受け口
+    msp.add_line((base_x, base_y - 7000000), (base_x + 7500000, base_y - 7000000))
+    msp.add_line((base_x + 7500000, base_y - 7000000), (base_x + 14500000, base_y))
+    #受け口中
+    msp.add_line((base_x + 2850000, base_y + 10000000), (base_x + 2850000, base_y - 10000000))
+    msp.add_line((base_x + 4550000, base_y + 10000000), (base_x + 4550000, base_y - 10000000))
+    #受け口円
+    msp.add_circle(center=(base_x + 3750000, base_y), radius=2500000)
+    #直部分
+    msp.add_line((base_x + 14500000, base_y), (base_x + 17000000, base_y))
+    #終点箇所円
+    msp.add_circle(center=(base_x + 19500000, base_y), radius=2500000)
+
 #GXF付丁字管AB
 def gx_f_tyouji_ab(msp, offset_x=0, offset_y=0):
     base_x = 0 + offset_x
