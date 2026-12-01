@@ -502,8 +502,8 @@ def gx_niuke_tyouji_ae(msp, offset_x=0, offset_y=0):
     #終点箇所円
     msp.add_circle(center=(base_x + 19500000, base_y), radius=2500000)
 
-#GXF付丁字管AB
-def gx_f_tyouji_ab(msp, offset_x=0, offset_y=0):
+#GXF付丁字管AB（空気弁）
+def gx_f_tyouji_air_ab(msp, offset_x=0, offset_y=0):
     base_x = 0 + offset_x
     base_y = 0 + offset_y
     #上受け口
@@ -524,10 +524,28 @@ def gx_f_tyouji_ab(msp, offset_x=0, offset_y=0):
     #フランジ部分
     msp.add_line((base_x + 14500000, base_y + 5000000), (base_x + 24500000, base_y + 5000000))
     #直部分
-    msp.add_line((base_x + 19500000, base_y), (base_x + 27500000, base_y))  
+    msp.add_line((base_x + 19500000, base_y), (base_x + 27500000, base_y))
+    #短管部分
+    msp.add_line((base_x + 14500000, base_y + 6000000), (base_x + 24500000, base_y + 6000000))
+    msp.add_line((base_x + 14500000, base_y + 11000000), (base_x + 24500000, base_y + 11000000))
+    msp.add_line((base_x + 16500000, base_y + 11000000), (base_x + 16500000, base_y + 6000000))
+    msp.add_line((base_x + 22500000, base_y + 11000000), (base_x + 22500000, base_y + 6000000))
+    #補修弁部分
+    msp.add_line((base_x + 14500000, base_y + 12000000), (base_x + 24500000, base_y + 12000000))
+    msp.add_line((base_x + 14500000, base_y + 17000000), (base_x + 24500000, base_y + 17000000))
+    msp.add_line((base_x + 14500000, base_y + 12000000), (base_x + 24500000, base_y + 17000000))
+    msp.add_line((base_x + 14500000, base_y + 17000000), (base_x + 24500000, base_y + 12000000))
+    #空気弁部分
+    msp.add_line((base_x + 14500000, base_y + 18000000), (base_x + 24500000, base_y + 18000000))
+    msp.add_line((base_x + 19500000, base_y + 18000000), (base_x + 19500000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 19500000, base_y + 25000000), radius=4000000)
+    msp.add_text("A", dxfattribs={
+        'insert': (base_x + 18000000, base_y + 22000000),
+        'height': 6000000,
+    })      
 
-#GXF付丁字管BA
-def gx_f_tyouji_ba(msp, offset_x=0, offset_y=0):
+#GXF付丁字管BA（空気弁）
+def gx_f_tyouji_air_ba(msp, offset_x=0, offset_y=0):
     base_x = 0 + offset_x
     base_y = 0 + offset_y
     #直部分
@@ -549,6 +567,205 @@ def gx_f_tyouji_ba(msp, offset_x=0, offset_y=0):
     #受け口中
     msp.add_line((base_x + 22950000, base_y + 10000000), (base_x + 22950000, base_y - 10000000))
     msp.add_line((base_x + 24650000, base_y + 10000000), (base_x + 24650000, base_y - 10000000))
+    #短管部分
+    msp.add_line((base_x + 3000000, base_y + 6000000), (base_x + 13000000, base_y + 6000000))
+    msp.add_line((base_x + 3000000, base_y + 11000000), (base_x + 13000000, base_y + 11000000))
+    msp.add_line((base_x + 5000000, base_y + 11000000), (base_x + 5000000, base_y + 6000000))
+    msp.add_line((base_x + 11000000, base_y + 11000000), (base_x + 11000000, base_y + 6000000))
+    #補修弁部分
+    msp.add_line((base_x + 3000000, base_y + 12000000), (base_x + 13000000, base_y + 12000000))
+    msp.add_line((base_x + 3000000, base_y + 17000000), (base_x + 13000000, base_y + 17000000))
+    msp.add_line((base_x + 3000000, base_y + 12000000), (base_x + 13000000, base_y + 17000000))
+    msp.add_line((base_x + 3000000, base_y + 17000000), (base_x + 13000000, base_y + 12000000))
+    #空気弁部分
+    msp.add_line((base_x + 3000000, base_y + 18000000), (base_x + 13000000, base_y + 18000000))
+    msp.add_line((base_x + 8000000, base_y + 18000000), (base_x + 8000000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 8000000, base_y + 25000000), radius=4000000)
+    msp.add_text("A", dxfattribs={
+        'insert': (base_x + 6500000, base_y + 22000000),
+        'height': 6000000,
+    })  
+
+#GXF付丁字管AB（消火栓）
+def gx_f_tyouji_fire_ab(msp, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+    #上受け口
+    msp.add_line((base_x, base_y + 7000000), (base_x + 7500000, base_y + 7000000))
+    msp.add_line((base_x + 7500000, base_y + 7000000), (base_x + 14500000, base_y))
+    #下受け口
+    msp.add_line((base_x, base_y - 7000000), (base_x + 7500000, base_y - 7000000))
+    msp.add_line((base_x + 7500000, base_y - 7000000), (base_x + 14500000, base_y))
+    #受け口中
+    msp.add_line((base_x + 2850000, base_y + 10000000), (base_x + 2850000, base_y - 10000000))
+    msp.add_line((base_x + 4550000, base_y + 10000000), (base_x + 4550000, base_y - 10000000))
+    #受け口円
+    msp.add_circle(center=(base_x + 3750000, base_y), radius=2500000)
+    #直部分
+    msp.add_line((base_x + 14500000, base_y), (base_x + 19500000, base_y))
+    #上直部分
+    msp.add_line((base_x + 19500000, base_y), (base_x + 19500000, base_y + 5000000))
+    #フランジ部分
+    msp.add_line((base_x + 14500000, base_y + 5000000), (base_x + 24500000, base_y + 5000000))
+    #直部分
+    msp.add_line((base_x + 19500000, base_y), (base_x + 27500000, base_y))
+    #短管部分
+    msp.add_line((base_x + 14500000, base_y + 6000000), (base_x + 24500000, base_y + 6000000))
+    msp.add_line((base_x + 14500000, base_y + 11000000), (base_x + 24500000, base_y + 11000000))
+    msp.add_line((base_x + 16500000, base_y + 11000000), (base_x + 16500000, base_y + 6000000))
+    msp.add_line((base_x + 22500000, base_y + 11000000), (base_x + 22500000, base_y + 6000000))
+    #補修弁部分
+    msp.add_line((base_x + 14500000, base_y + 12000000), (base_x + 24500000, base_y + 12000000))
+    msp.add_line((base_x + 14500000, base_y + 17000000), (base_x + 24500000, base_y + 17000000))
+    msp.add_line((base_x + 14500000, base_y + 12000000), (base_x + 24500000, base_y + 17000000))
+    msp.add_line((base_x + 14500000, base_y + 17000000), (base_x + 24500000, base_y + 12000000))
+    #消火栓部分
+    msp.add_line((base_x + 14500000, base_y + 18000000), (base_x + 24500000, base_y + 18000000))
+    msp.add_line((base_x + 19500000, base_y + 18000000), (base_x + 19500000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 19500000, base_y + 25000000), radius=4000000)
+    msp.add_text("H", dxfattribs={
+        'insert': (base_x + 18000000, base_y + 22000000),
+        'height': 6000000,
+    })      
+
+#GXF付丁字管BA（消火栓）
+def gx_f_tyouji_fire_ba(msp, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+    #直部分
+    msp.add_line((base_x, base_y), (base_x + 8000000, base_y))
+    #上直部分
+    msp.add_line((base_x + 8000000, base_y), (base_x + 8000000, base_y + 5000000))
+    #フランジ部分
+    msp.add_line((base_x + 3000000, base_y + 5000000), (base_x + 13000000, base_y + 5000000))
+    #直部分
+    msp.add_line((base_x + 8000000, base_y), (base_x + 13000000, base_y))
+    #受け口上
+    msp.add_line((base_x + 13000000, base_y), (base_x + 20000000, base_y + 7000000))
+    msp.add_line((base_x + 20000000, base_y + 7000000), (base_x + 27500000, base_y + 7000000))
+    #受け口下
+    msp.add_line((base_x + 13000000, base_y), (base_x + 20000000, base_y - 7000000))
+    msp.add_line((base_x + 20000000, base_y - 7000000), (base_x + 27500000, base_y - 7000000))
+    #受け口円
+    msp.add_circle(center=(base_x + 23750000, base_y), radius=2500000)
+    #受け口中
+    msp.add_line((base_x + 22950000, base_y + 10000000), (base_x + 22950000, base_y - 10000000))
+    msp.add_line((base_x + 24650000, base_y + 10000000), (base_x + 24650000, base_y - 10000000))
+    #短管部分
+    msp.add_line((base_x + 3000000, base_y + 6000000), (base_x + 13000000, base_y + 6000000))
+    msp.add_line((base_x + 3000000, base_y + 11000000), (base_x + 13000000, base_y + 11000000))
+    msp.add_line((base_x + 5000000, base_y + 11000000), (base_x + 5000000, base_y + 6000000))
+    msp.add_line((base_x + 11000000, base_y + 11000000), (base_x + 11000000, base_y + 6000000))
+    #補修弁部分
+    msp.add_line((base_x + 3000000, base_y + 12000000), (base_x + 13000000, base_y + 12000000))
+    msp.add_line((base_x + 3000000, base_y + 17000000), (base_x + 13000000, base_y + 17000000))
+    msp.add_line((base_x + 3000000, base_y + 12000000), (base_x + 13000000, base_y + 17000000))
+    msp.add_line((base_x + 3000000, base_y + 17000000), (base_x + 13000000, base_y + 12000000))
+    #消火栓部分
+    msp.add_line((base_x + 3000000, base_y + 18000000), (base_x + 13000000, base_y + 18000000))
+    msp.add_line((base_x + 8000000, base_y + 18000000), (base_x + 8000000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 8000000, base_y + 25000000), radius=4000000)
+    msp.add_text("H", dxfattribs={
+        'insert': (base_x + 6500000, base_y + 22000000),
+        'height': 6000000,
+    })  
+
+#GXF付丁字管AB（空気弁付消火栓）
+def gx_f_tyouji_airfire_ab(msp, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+    #上受け口
+    msp.add_line((base_x, base_y + 7000000), (base_x + 7500000, base_y + 7000000))
+    msp.add_line((base_x + 7500000, base_y + 7000000), (base_x + 14500000, base_y))
+    #下受け口
+    msp.add_line((base_x, base_y - 7000000), (base_x + 7500000, base_y - 7000000))
+    msp.add_line((base_x + 7500000, base_y - 7000000), (base_x + 14500000, base_y))
+    #受け口中
+    msp.add_line((base_x + 2850000, base_y + 10000000), (base_x + 2850000, base_y - 10000000))
+    msp.add_line((base_x + 4550000, base_y + 10000000), (base_x + 4550000, base_y - 10000000))
+    #受け口円
+    msp.add_circle(center=(base_x + 3750000, base_y), radius=2500000)
+    #直部分
+    msp.add_line((base_x + 14500000, base_y), (base_x + 19500000, base_y))
+    #上直部分
+    msp.add_line((base_x + 19500000, base_y), (base_x + 19500000, base_y + 5000000))
+    #フランジ部分
+    msp.add_line((base_x + 14500000, base_y + 5000000), (base_x + 24500000, base_y + 5000000))
+    #直部分
+    msp.add_line((base_x + 19500000, base_y), (base_x + 27500000, base_y))
+    #短管部分
+    msp.add_line((base_x + 14500000, base_y + 6000000), (base_x + 24500000, base_y + 6000000))
+    msp.add_line((base_x + 14500000, base_y + 11000000), (base_x + 24500000, base_y + 11000000))
+    msp.add_line((base_x + 16500000, base_y + 11000000), (base_x + 16500000, base_y + 6000000))
+    msp.add_line((base_x + 22500000, base_y + 11000000), (base_x + 22500000, base_y + 6000000))
+    #補修弁部分
+    msp.add_line((base_x + 14500000, base_y + 12000000), (base_x + 24500000, base_y + 12000000))
+    msp.add_line((base_x + 14500000, base_y + 17000000), (base_x + 24500000, base_y + 17000000))
+    msp.add_line((base_x + 14500000, base_y + 12000000), (base_x + 24500000, base_y + 17000000))
+    msp.add_line((base_x + 14500000, base_y + 17000000), (base_x + 24500000, base_y + 12000000))
+    #空気弁付消火栓部分
+    msp.add_line((base_x + 14500000, base_y + 18000000), (base_x + 24500000, base_y + 18000000))
+    msp.add_line((base_x + 14500000, base_y + 18000000), (base_x + 14500000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 14500000, base_y + 25000000), radius=4000000)
+    msp.add_text("A", dxfattribs={
+        'insert': (base_x + 13000000, base_y + 22000000),
+        'height': 6000000,
+    })
+    msp.add_line((base_x + 24500000, base_y + 18000000), (base_x + 24500000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 24500000, base_y + 25000000), radius=4000000)
+    msp.add_text("H", dxfattribs={
+        'insert': (base_x + 23000000, base_y + 22000000),
+        'height': 6000000,
+    }) 
+
+#GXF付丁字管BA（空気弁付消火栓）
+def gx_f_tyouji_airfire_ba(msp, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+    #直部分
+    msp.add_line((base_x, base_y), (base_x + 8000000, base_y))
+    #上直部分
+    msp.add_line((base_x + 8000000, base_y), (base_x + 8000000, base_y + 5000000))
+    #フランジ部分
+    msp.add_line((base_x + 3000000, base_y + 5000000), (base_x + 13000000, base_y + 5000000))
+    #直部分
+    msp.add_line((base_x + 8000000, base_y), (base_x + 13000000, base_y))
+    #受け口上
+    msp.add_line((base_x + 13000000, base_y), (base_x + 20000000, base_y + 7000000))
+    msp.add_line((base_x + 20000000, base_y + 7000000), (base_x + 27500000, base_y + 7000000))
+    #受け口下
+    msp.add_line((base_x + 13000000, base_y), (base_x + 20000000, base_y - 7000000))
+    msp.add_line((base_x + 20000000, base_y - 7000000), (base_x + 27500000, base_y - 7000000))
+    #受け口円
+    msp.add_circle(center=(base_x + 23750000, base_y), radius=2500000)
+    #受け口中
+    msp.add_line((base_x + 22950000, base_y + 10000000), (base_x + 22950000, base_y - 10000000))
+    msp.add_line((base_x + 24650000, base_y + 10000000), (base_x + 24650000, base_y - 10000000))
+    #短管部分
+    msp.add_line((base_x + 3000000, base_y + 6000000), (base_x + 13000000, base_y + 6000000))
+    msp.add_line((base_x + 3000000, base_y + 11000000), (base_x + 13000000, base_y + 11000000))
+    msp.add_line((base_x + 5000000, base_y + 11000000), (base_x + 5000000, base_y + 6000000))
+    msp.add_line((base_x + 11000000, base_y + 11000000), (base_x + 11000000, base_y + 6000000))
+    #補修弁部分
+    msp.add_line((base_x + 3000000, base_y + 12000000), (base_x + 13000000, base_y + 12000000))
+    msp.add_line((base_x + 3000000, base_y + 17000000), (base_x + 13000000, base_y + 17000000))
+    msp.add_line((base_x + 3000000, base_y + 12000000), (base_x + 13000000, base_y + 17000000))
+    msp.add_line((base_x + 3000000, base_y + 17000000), (base_x + 13000000, base_y + 12000000))
+    #空気弁付消火栓部分
+    msp.add_line((base_x + 3000000, base_y + 18000000), (base_x + 13000000, base_y + 18000000))
+    msp.add_line((base_x + 3000000, base_y + 18000000), (base_x + 3000000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 3000000, base_y + 25000000), radius=4000000)
+    msp.add_text("A", dxfattribs={
+        'insert': (base_x + 1500000, base_y + 22000000),
+        'height': 6000000,
+    })
+    msp.add_line((base_x + 13000000, base_y + 18000000), (base_x + 13000000, base_y + 21000000))
+    msp.add_circle(center=(base_x + 13000000, base_y + 25000000), radius=4000000)
+    msp.add_text("H", dxfattribs={
+        'insert': (base_x + 11500000, base_y + 22000000),
+        'height': 6000000,
+    })
+
 #GX継ぎ輪AA
 def gx_tugiwa_aa(msp, offset_x=0, offset_y=0):
     base_x = 0 + offset_x
