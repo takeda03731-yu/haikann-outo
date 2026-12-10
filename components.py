@@ -7,6 +7,7 @@ import os
 from typing import List, Dict, Any, Optional
 import ezdxf
 import openpyxl
+import math
 
 route_name = ""
 x_count = 0
@@ -221,6 +222,15 @@ def get_excel_cell_value(excel_file_path, cell_address):
     except Exception as e:
         print(f"エラー: セル{cell_address}の値を取得できませんでした - {e}")
         return None
+    
+#回転させるコード
+def rotate_point(x, y, angle, base_x=0, base_y=0):
+    rad = math.radians(angle)
+
+    new_x = x * math.cos(rad) - y * math.sin(rad)
+    new_y = x * math.sin(rad) + y * math.cos(rad)
+
+    return base_x + new_x, base_y + new_y
 
 #不断水の略図
 #普通のフランジタイプの不断水割穿孔工の略図生成（方向SF)
@@ -2380,6 +2390,1009 @@ def gx_vb_tyokkann_kou_11_up_ba(msp, item, offset_x=0, offset_y=0):
     msp.add_circle(center=(base_x + 10540000 + item['水平距離'] * 10000 / 2, 
                            base_y + 2100000 + ((item['配管長'] * 10000 / 2) ** 2 
                                                - (item['水平距離'] * 10000 / 2) ** 2) ** 0.5), radius=2500000)
+#甲ライナ関係
+#GXVB45°直管受け口ライナ甲AB（下がり）
+def gx_vb_tyokkann_raina_kou_45_down_ab(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = -45
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(0, 7000000, angle, base_x, base_y),
+        rotate_point(7500000, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, 7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(0, -7000000, angle, base_x, base_y),
+        rotate_point(7500000, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, -7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(2800000, 10000000, angle, base_x, base_y),
+        rotate_point(2800000, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(4400000, 10000000, angle, base_x, base_y),
+        rotate_point(4400000, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(3750000, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # 直部分
+    msp.add_line(
+        rotate_point(14500000, 0, angle, base_x, base_y),
+        rotate_point(
+            14500000 + item['配管長'] * 10000 / 2,
+            0, angle, base_x, base_y
+        )
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(14500000, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(14500000, 3000000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = 7500000 + i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(9790000, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB45°直管受け口ライナ甲AB（上がり）
+def gx_vb_tyokkann_raina_kou_45_up_ab(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = 45
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(0, 7000000, angle, base_x, base_y),
+        rotate_point(7500000, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, 7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(0, -7000000, angle, base_x, base_y),
+        rotate_point(7500000, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, -7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(2800000, 10000000, angle, base_x, base_y),
+        rotate_point(2800000, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(4400000, 10000000, angle, base_x, base_y),
+        rotate_point(4400000, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(3750000, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # 直部分
+    msp.add_line(
+        rotate_point(14500000, 0, angle, base_x, base_y),
+        rotate_point(
+            14500000 + item['配管長'] * 10000 / 2,
+            0, angle, base_x, base_y
+        )
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(14500000, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(14500000, 3000000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = 7500000 + i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(9790000, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB45°直管受け口ライナ甲BA（下がり）
+def gx_vb_tyokkann_raina_kou_45_down_ba(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = -45
+
+    # 直管の長さ
+    length = item['配管長'] * 10000 / 2
+
+    # 直部分
+    msp.add_line(
+        rotate_point(0, 0, angle, base_x, base_y),
+        rotate_point(length, 0, angle, base_x, base_y)
+    )
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, 7000000, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, -7000000, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(9850000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(9850000 + length, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(11450000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(11450000 + length, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(10750000 + length, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(length, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(length, 3000000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = length + 7000000 - i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(-4710000 + length, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB45°直管受け口ライナ甲BA（上がり）
+def gx_vb_tyokkann_raina_kou_45_up_ba(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = 45
+
+    # 直管の長さ
+    length = item['配管長'] * 10000 / 2
+
+    # 直部分
+    msp.add_line(
+        rotate_point(0, 0, angle, base_x, base_y),
+        rotate_point(length, 0, angle, base_x, base_y)
+    )
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, 7000000, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, -7000000, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(9850000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(9850000 + length, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(11450000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(11450000 + length, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(10750000 + length, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(length, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(length, 3000000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = length + 7000000 - i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(-4710000 + length, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB22.5°直管受け口ライナ甲AB（下がり）
+def gx_vb_tyokkann_raina_kou_22_down_ab(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = -22.5
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(0, 7000000, angle, base_x, base_y),
+        rotate_point(7500000, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, 7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(0, -7000000, angle, base_x, base_y),
+        rotate_point(7500000, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, -7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(2800000, 10000000, angle, base_x, base_y),
+        rotate_point(2800000, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(4400000, 10000000, angle, base_x, base_y),
+        rotate_point(4400000, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(3750000, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # 直部分
+    msp.add_line(
+        rotate_point(14500000, 0, angle, base_x, base_y),
+        rotate_point(
+            14500000 + item['配管長'] * 10000 / 2,
+            0, angle, base_x, base_y
+        )
+    )
+    # ライナ部分
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(14500000, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(14500000, 3000000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = 7500000 + i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(9790000, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB22.5°直管受け口ライナ甲AB（上がり）
+def gx_vb_tyokkann_raina_kou_22_up_ab(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = 22.5
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(0, 7000000, angle, base_x, base_y),
+        rotate_point(7500000, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, 7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(0, -7000000, angle, base_x, base_y),
+        rotate_point(7500000, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, -7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(2800000, 10000000, angle, base_x, base_y),
+        rotate_point(2800000, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(4400000, 10000000, angle, base_x, base_y),
+        rotate_point(4400000, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(3750000, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # 直部分
+    msp.add_line(
+        rotate_point(14500000, 0, angle, base_x, base_y),
+        rotate_point(
+            14500000 + item['配管長'] * 10000 / 2,
+            0, angle, base_x, base_y
+        )
+    )
+    # ライナ部分
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(14500000, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(14500000, 3000000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = 7500000 + i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(9790000, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB22.5°直管受け口ライナ甲BA（下がり）
+def gx_vb_tyokkann_raina_kou_22_down_ba(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = -22.5
+
+    # 直管の長さ
+    length = item['配管長'] * 10000 / 2
+
+    # 直部分
+    msp.add_line(
+        rotate_point(0, 0, angle, base_x, base_y),
+        rotate_point(length, 0, angle, base_x, base_y)
+    )
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, 7000000, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, -7000000, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(9850000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(9850000 + length, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(11450000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(11450000 + length, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(10750000 + length, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(length, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(length, 3000000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = length + 7000000 - i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(-4710000 + length, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB22.5°直管受け口ライナ甲BA（上がり）
+def gx_vb_tyokkann_raina_kou_22_up_ba(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = 22.5
+
+    # 直管の長さ
+    length = item['配管長'] * 10000 / 2
+
+    # 直部分
+    msp.add_line(
+        rotate_point(0, 0, angle, base_x, base_y),
+        rotate_point(length, 0, angle, base_x, base_y)
+    )
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, 7000000, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, -7000000, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(9850000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(9850000 + length, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(11450000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(11450000 + length, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(10750000 + length, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(length, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(length, 3000000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = length + 7000000 - i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(-4710000 + length, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB11.25°直管受け口ライナ甲AB（下がり）
+def gx_vb_tyokkann_raina_kou_11_down_ab(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = -11.25
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(0, 7000000, angle, base_x, base_y),
+        rotate_point(7500000, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, 7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(0, -7000000, angle, base_x, base_y),
+        rotate_point(7500000, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, -7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(2800000, 10000000, angle, base_x, base_y),
+        rotate_point(2800000, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(4400000, 10000000, angle, base_x, base_y),
+        rotate_point(4400000, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(3750000, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # 直部分
+    msp.add_line(
+        rotate_point(14500000, 0, angle, base_x, base_y),
+        rotate_point(
+            14500000 + item['配管長'] * 10000 / 2,
+            0, angle, base_x, base_y
+        )
+    )
+    # ライナ部分
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(14500000, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(14500000, 3000000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = 7500000 + i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(9790000, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB11.25°直管受け口ライナ甲AB（上がり）
+def gx_vb_tyokkann_raina_kou_11_up_ab(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = 11.25
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(0, 7000000, angle, base_x, base_y),
+        rotate_point(7500000, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, 7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(0, -7000000, angle, base_x, base_y),
+        rotate_point(7500000, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7500000, -7000000, angle, base_x, base_y),
+        rotate_point(14500000, 0, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(2800000, 10000000, angle, base_x, base_y),
+        rotate_point(2800000, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(4400000, 10000000, angle, base_x, base_y),
+        rotate_point(4400000, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(3750000, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # 直部分
+    msp.add_line(
+        rotate_point(14500000, 0, angle, base_x, base_y),
+        rotate_point(
+            14500000 + item['配管長'] * 10000 / 2,
+            0, angle, base_x, base_y
+        )
+    )
+    # ライナ部分
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(10830000, 9360000, angle, base_x, base_y),
+        rotate_point(14500000, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(14500000, 3000000, angle, base_x, base_y),
+        rotate_point(18170000, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = 7500000 + i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(9790000, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+#GXVB11.25°直管受け口ライナ甲BA（下がり）
+def gx_vb_tyokkann_raina_kou_11_down_ba(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = -11.25
+
+    # 直管の長さ
+    length = item['配管長'] * 10000 / 2
+
+    # 直部分
+    msp.add_line(
+        rotate_point(0, 0, angle, base_x, base_y),
+        rotate_point(length, 0, angle, base_x, base_y)
+    )
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, 7000000, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, -7000000, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(9850000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(9850000 + length, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(11450000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(11450000 + length, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(10750000 + length, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(length, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(length, 3000000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = length + 7000000 - i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(-4710000 + length, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
+
+#GXVB11.25°直管受け口ライナ甲BA（上がり）
+def gx_vb_tyokkann_raina_kou_11_up_ba(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    # 回転角度
+    angle = 11.25
+
+    # 直管の長さ
+    length = item['配管長'] * 10000 / 2
+
+    # 直部分
+    msp.add_line(
+        rotate_point(0, 0, angle, base_x, base_y),
+        rotate_point(length, 0, angle, base_x, base_y)
+    )
+
+    # 上受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, 7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, 7000000, angle, base_x, base_y)
+    )
+
+    # 下受け口
+    msp.add_line(
+        rotate_point(length, 0, angle, base_x, base_y),
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(7000000 + length, -7000000, angle, base_x, base_y),
+        rotate_point(14500000 + length, -7000000, angle, base_x, base_y)
+    )
+
+    # 受け口中
+    msp.add_line(
+        rotate_point(9850000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(9850000 + length, -10000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(11450000 + length, 10000000, angle, base_x, base_y),
+        rotate_point(11450000 + length, -10000000, angle, base_x, base_y)
+    )
+
+    # 受け口円
+    msp.add_circle(
+        center=rotate_point(10750000 + length, 0, angle, base_x, base_y),
+        radius=2500000
+    )
+
+    # ライナ部分
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(-3670000 + length, 9360000, angle, base_x, base_y),
+        rotate_point(length, 3000000, angle, base_x, base_y)
+    )
+    msp.add_line(
+        rotate_point(length, 3000000, angle, base_x, base_y),
+        rotate_point(3670000 + length, 9360000, angle, base_x, base_y)
+    )
+
+    # ライナ塗りつぶし
+    for i in range(14):
+        x = length + 7000000 - i * 500000
+        y = 7000000 - i * 500000
+
+        msp.add_line(
+            rotate_point(x, y, angle, base_x, base_y),
+            rotate_point(x, -y, angle, base_x, base_y)
+        )
+
+    # ライナ文字入れる
+    msp.add_text("ﾗｲﾅ", dxfattribs={
+        'insert': rotate_point(-4710000 + length, 10320000, angle, base_x, base_y),
+        'height': 6000000,
+        'rotation': angle,
+    })
 
 #GX直管受け口乙BB
 def gx_tyokkann_otsu_bb(msp, item, offset_x=0, offset_y=0):
@@ -5570,6 +6583,7 @@ def zairyou_no_1(msp, item, offset_x=0, offset_y=0):
         'insert': (base_x - 1470000, base_y - 3240000),
         'height': 6000000,
     })
+    msp.add_line((base_x - 5190000, base_y + 32650000), (base_x - 950000, base_y + 6000000))
 
 #材料No二桁
 def zairyou_no_2(msp, item, offset_x=0, offset_y=0):
@@ -5582,6 +6596,7 @@ def zairyou_no_2(msp, item, offset_x=0, offset_y=0):
         'insert': (base_x - 2960000, base_y - 3160000),
         'height': 6000000,
     })
+    msp.add_line((base_x - 5190000, base_y + 32650000), (base_x - 950000, base_y + 6000000))
 
 #材料No三桁
 def zairyou_no_3(msp, item, offset_x=0, offset_y=0):
@@ -5594,6 +6609,7 @@ def zairyou_no_3(msp, item, offset_x=0, offset_y=0):
         'insert': (base_x - 4260000, base_y - 3280000),
         'height': 6000000,
     })
+    msp.add_line((base_x - 5190000, base_y + 32650000), (base_x - 950000, base_y + 6000000))
 
 #材料番号選択
 def choose_zairyou_no(msp, item, offset_x=0, offset_y=0):
@@ -5605,6 +6621,55 @@ def choose_zairyou_no(msp, item, offset_x=0, offset_y=0):
         zairyou_no_2(msp, item, offset_x, offset_y)
     elif length == 3:
         zairyou_no_3(msp, item, offset_x, offset_y)
+    else:
+        pass  # 4桁以上の場合は何もしない
+
+#材料No一桁
+def tyoku_zairyou_no_1(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    msp.add_circle(center=(base_x, base_y), radius=4000000)
+        #文字入れる
+    msp.add_text(f"{item['材料No']}", dxfattribs={
+        'insert': (base_x - 1470000, base_y - 3240000),
+        'height': 6000000,
+    })
+
+#材料No二桁
+def tyoku_zairyou_no_2(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    msp.add_circle(center=(base_x, base_y), radius=5000000)
+        #文字入れる
+    msp.add_text(f"{item['材料No']}", dxfattribs={
+        'insert': (base_x - 2960000, base_y - 3160000),
+        'height': 6000000,
+    })
+
+#材料No三桁
+def tyoku_zairyou_no_3(msp, item, offset_x=0, offset_y=0):
+    base_x = 0 + offset_x
+    base_y = 0 + offset_y
+
+    msp.add_circle(center=(base_x, base_y), radius=6000000)
+        #文字入れる
+    msp.add_text(f"{item['材料No']}", dxfattribs={
+        'insert': (base_x - 4260000, base_y - 3280000),
+        'height': 6000000,
+    })
+
+#材料番号選択
+def tyoku_choose_zairyou_no(msp, item, offset_x=0, offset_y=0):
+    zairyou_no_str = str(item['材料No'])
+    length = len(zairyou_no_str)
+    if length == 1:
+        tyoku_zairyou_no_1(msp, item, offset_x, offset_y)
+    elif length == 2:
+        tyoku_zairyou_no_2(msp, item, offset_x, offset_y)
+    elif length == 3:
+        tyoku_zairyou_no_3(msp, item, offset_x, offset_y)
     else:
         pass  # 4桁以上の場合は何もしない
 
@@ -5620,15 +6685,17 @@ def name_sokutenn(msp, item, route_name, offset_x=0, offset_y=0):
         'insert': (base_x, base_y + 26150000),
         'height': 6000000,
     })
+    msp.add_line((base_x, base_y + 34150000), (base_x + 105000000, base_y + 34150000))
 
 #名称
 def name(msp, item, offset_x=0, offset_y=0):
     base_x = 0 + offset_x
     base_y = 0 + offset_y
     msp.add_text(f"{item['名称']}", dxfattribs={
-        'insert': (base_x, base_y + 26150000),
+        'insert': (base_x, base_y + 34150000),
         'height': 6000000,
     })
+    msp.add_line((base_x, base_y + 34150000), (base_x + 53000000, base_y + 34150000))
 
 #最初の測点
 def first_sokutenn(msp, first_item, route_name, offset_x=0, offset_y=0):
