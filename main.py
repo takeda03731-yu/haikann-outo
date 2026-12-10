@@ -15,7 +15,13 @@ msp = doc.modelspace()
 
 #正しいファイルパスを指定（.xlsmファイル）
 current_dir = os.path.dirname(os.path.abspath(__file__))
-excel_file_path = os.path.join(current_dir, "data", ct.EXCEL_FILE_NAME)
+# デスクトップ起動（run_app.py）でファイルが選択された場合は環境変数 HAIKAN_EXCEL_PATH を優先する。
+# 環境変数が無ければ従来通り（`python main.py` を直接実行した場合の挙動は変えない）。
+_env_excel_path = os.environ.get("HAIKAN_EXCEL_PATH")
+if _env_excel_path:
+    excel_file_path = _env_excel_path
+else:
+    excel_file_path = os.path.join(current_dir, "data", ct.EXCEL_FILE_NAME)
 
 pipe_data = cn.excel_to_dict(excel_file_path)
 if cn.get_excel_cell_value(excel_file_path, 'E2') == None:
@@ -28,7 +34,9 @@ else:
 
 #pipe_dataで読み込んだ辞書をinputで指定した施工日付と、前にも材料がある場合は前の材料も足した範囲の辞書とする
 data = pipe_data
-filtered_data = cn.filter_by_construction_date_with_previous(data)
+# デスクトップ起動（run_app.py）で日付を選んだ場合は環境変数 HAIKAN_TARGET_DATE を使う。
+# 環境変数が無ければ従来通り None（関数内の input() で対話入力）。
+filtered_data = cn.filter_by_construction_date_with_previous(data, os.environ.get("HAIKAN_TARGET_DATE") or None)
 print(filtered_data)
 
 
@@ -4011,93 +4019,7 @@ for i, item in enumerate(filtered_data):
 
     elif (
         'EF' in name
-        and '直管' in name
-    ):
-        if item['方向'] == 'SA':
-            cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
-            cn.pe_tyokkann_ba(msp, offset_x=x_count, offset_y=y_count)
-            msp.add_text("直", dxfattribs={
-            'insert': (x_count + 12000000, y_count - 8000000),
-            'height': 6000000,
-})
-            first_x = x_count
-            today_count += 1
-            x_count += 30250000
-            second_x = x_count
-            flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
-            haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
-            msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
-            msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
-            msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
-            cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
-
-        elif item['方向'] == 'SB':
-            cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
-            cn.pe_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
-            msp.add_text("直", dxfattribs={
-            'insert': (x_count + 12000000, y_count - 8000000),
-            'height': 6000000,
-})
-            first_x = x_count
-            today_count += 1
-            x_count += 30250000
-            second_x = x_count
-            flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
-            haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
-            msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
-            msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
-            msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
-            cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
-
-        if item['方向'] == 'BA':
-            if today_count == 0:
-                cn.pe_tyokkann_ba(msp, offset_x=x_count, offset_y=y_count)
-                today_count += 1
-                today_xbase += 30250000
-                x_count += 30250000
-            else:
-                cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
-                cn.pe_tyokkann_ba(msp, offset_x=x_count, offset_y=y_count)
-                msp.add_text("直", dxfattribs={
-                'insert': (x_count + 12000000, y_count - 8000000),
-                'height': 6000000,
-    })
-                first_x = x_count
-                today_count += 1
-                x_count += 30250000
-                second_x = x_count
-                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
-                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
-                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
-                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
-                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
-                cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
-        elif item['方向'] == 'AB':
-            if today_count == 0:
-                cn.pe_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
-                today_count += 1
-                today_xbase += 30250000
-                x_count += 30250000
-            else:
-                cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
-                cn.pe_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
-                msp.add_text("直", dxfattribs={
-                'insert': (x_count + 12000000, y_count - 8000000),
-                'height': 6000000,
-    })
-                first_x = x_count
-                today_count += 1
-                x_count += 30250000
-                second_x = x_count
-                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
-                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
-                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
-                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
-                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
-                cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
-
-    elif (
-        '（乙切管）' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and down_90
     ):
@@ -4122,7 +4044,8 @@ for i, item in enumerate(filtered_data):
                 flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
                 haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and up_90
     ):
@@ -4147,7 +4070,8 @@ for i, item in enumerate(filtered_data):
                 flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
                 haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and down_45
     ):
@@ -4185,7 +4109,8 @@ for i, item in enumerate(filtered_data):
                 else:
                     cn.haikann_line1(msp, item, offset_x=x_count -9200000 - (item['水平距離'] * 10000 / 2), offset_y=y_count - y_count - 42000000)                   
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and up_45
     ):
@@ -4223,7 +4148,8 @@ for i, item in enumerate(filtered_data):
                 else:
                     cn.haikann_line1(msp, item, offset_x=x_count -9200000 - (item['水平距離'] * 10000 / 2), offset_y=y_count - y_count - 42000000)        
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and down_22
     ):
@@ -4266,7 +4192,8 @@ for i, item in enumerate(filtered_data):
                     cn.haikann_line1(msp, item, offset_x=x_count -9200000 - (item['水平距離'] * 10000 / 2), offset_y=y_count - y_count - 42000000)
 
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and up_22
     ):
@@ -4309,7 +4236,8 @@ for i, item in enumerate(filtered_data):
                     cn.haikann_line1(msp, item, offset_x=x_count -9200000 - (item['水平距離'] * 10000 / 2), offset_y=y_count - y_count - 42000000)
 
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and down_11
     ):
@@ -4352,7 +4280,8 @@ for i, item in enumerate(filtered_data):
                     cn.haikann_line1(msp, item, offset_x=x_count -9200000 - (item['水平距離'] * 10000 / 2), offset_y=y_count - y_count - 42000000)
 
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
         and '(V)' in name
         and up_11
     ):
@@ -4395,7 +4324,8 @@ for i, item in enumerate(filtered_data):
                     cn.haikann_line1(msp, item, offset_x=x_count -9200000 - (item['水平距離'] * 10000 / 2), offset_y=y_count - y_count - 42000000)
 
     elif (
-        '（乙切管）' in name
+        'EF' in name
+        and '（乙切管）' in name
     ):
         if item['方向'] == 'BB':
             if today_count == 0:
@@ -6084,6 +6014,93 @@ for i, item in enumerate(filtered_data):
                 cn.flat_line2(msp, item, offset_x=x_count-4000000, offset_y=y_count - y_count - 61000000)
 
     elif (
+        'EF' in name
+        and '直管' in name
+    ):
+        if item['方向'] == 'SA':
+            cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
+            cn.pe_tyokkann_ba(msp, offset_x=x_count, offset_y=y_count)
+            msp.add_text("直", dxfattribs={
+            'insert': (x_count + 12000000, y_count - 8000000),
+            'height': 6000000,
+})
+            first_x = x_count
+            today_count += 1
+            x_count += 30250000
+            second_x = x_count
+            flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+            haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+            msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+            msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+            msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+            cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
+
+        elif item['方向'] == 'SB':
+            cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
+            cn.pe_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
+            msp.add_text("直", dxfattribs={
+            'insert': (x_count + 12000000, y_count - 8000000),
+            'height': 6000000,
+})
+            first_x = x_count
+            today_count += 1
+            x_count += 30250000
+            second_x = x_count
+            flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+            haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+            msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+            msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+            msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+            cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
+
+        if item['方向'] == 'BA':
+            if today_count == 0:
+                cn.pe_tyokkann_ba(msp, offset_x=x_count, offset_y=y_count)
+                today_count += 1
+                today_xbase += 30250000
+                x_count += 30250000
+            else:
+                cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
+                cn.pe_tyokkann_ba(msp, offset_x=x_count, offset_y=y_count)
+                msp.add_text("直", dxfattribs={
+                'insert': (x_count + 12000000, y_count - 8000000),
+                'height': 6000000,
+    })
+                first_x = x_count
+                today_count += 1
+                x_count += 30250000
+                second_x = x_count
+                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+                cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
+        elif item['方向'] == 'AB':
+            if today_count == 0:
+                cn.pe_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
+                today_count += 1
+                today_xbase += 30250000
+                x_count += 30250000
+            else:
+                cn.tyoku_choose_zairyou_no(msp, item, offset_x=x_count + 15150000, offset_y=y_count+15000000)
+                cn.pe_tyokkann_ab(msp, offset_x=x_count, offset_y=y_count)
+                msp.add_text("直", dxfattribs={
+                'insert': (x_count + 12000000, y_count - 8000000),
+                'height': 6000000,
+    })
+                first_x = x_count
+                today_count += 1
+                x_count += 30250000
+                second_x = x_count
+                flat_sum += (item.get('水平距離', 0) or 0) + (item.get('水平距離2', 0) or 0)
+                haikann_sum += (item.get('配管長', 0) or 0) + (item.get('配管長2', 0) or 0)
+                msp.add_line((first_x, y_count - y_count - 45000000), (first_x, y_count - y_count - 61000000))
+                msp.add_line((second_x, y_count - y_count - 45000000), (second_x, y_count - y_count - 61000000))
+                msp.add_line((first_x, y_count - y_count - 61000000), (second_x, y_count - y_count - 61000000))
+                cn.flat_line1(msp, item, offset_x=x_count-16500000, offset_y=y_count - y_count - 61000000)
+
+    elif (
         'PE' in name
         and '挿し口付' in name
         and '丁字管' in name
@@ -6360,7 +6377,8 @@ for i, item in enumerate(filtered_data):
 
     elif (
         'EF' in name
-        and '両挿仕切弁' in name
+        and '両挿' in name
+        and '仕切弁' in name
     ):
         if item['方向'] == 'BB':
             if today_count == 0:
@@ -6871,10 +6889,10 @@ else:
 
 # msp.add_line((base_x, base_y), (base_x + 75000000, base_y))
 
-# 保存先フォルダとファイル名を指定
-output_dir = r"C:\\JWW\\配管長略図"
+# 保存先フォルダとファイル名を指定（constants.pyに集約。解決後のパスは変更前と同一）
+output_dir = ct.OUTPUT_DIR
 os.makedirs(output_dir, exist_ok=True)  # outputフォルダが存在しない場合は作成
-output_file_path = os.path.join(output_dir, "text_sample.dxf")
+output_file_path = os.path.join(output_dir, ct.OUTPUT_FILE_NAME)
 
 # 保存
 doc.saveas(output_file_path, encoding='cp932')

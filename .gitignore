@@ -218,3 +218,6 @@ data/
 
 # Claude Code 関連ファイル
 .claude/
+
+# デスクトップ起動（run_app.py）が記憶する前回選択Excelパス（環境依存のため追跡しない）
+.last_excel.json

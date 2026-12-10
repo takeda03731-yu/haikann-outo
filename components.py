@@ -101,6 +101,23 @@ def excel_to_dict(file_path: str) -> List[Dict[str, Any]]:
 #excel_to_dict関数で得た辞書をinputで指定した施工日付と、その前の日（1日前とは限らない）の施工日付の材料を全部辞書に追加する。
 #略図として描くのは前の日の最後の材料（'継続元'）から。それより前の材料は'参照のみ'で、上がり/下がりの判定にだけ使う。
 
+def get_available_dates(pipe_data: List[Dict[str, Any]]) -> List[str]:
+    """施工日付を辞書の出現順に、重複なしで取り出す。
+
+    filter_by_construction_date_with_previous と run_app.py の日付選択メニューで
+    同じ一覧を使うための共通関数（ロジックは元のインライン処理と同一）。
+    """
+    available_dates = []
+    seen = set()
+    for item in pipe_data:
+        if item['施工日付'] is not None:
+            date_str = str(item['施工日付'])
+            if date_str not in seen:
+                available_dates.append(date_str)
+                seen.add(date_str)
+    return available_dates
+
+
 def filter_by_construction_date_with_previous(pipe_data: List[Dict[str, Any]], target_date: str = None) -> List[Dict[str, Any]]:
     """
     指定した施工日付のデータと、辞書リストでの一つ上の材料を追加してフィルタリング
@@ -114,14 +131,7 @@ def filter_by_construction_date_with_previous(pipe_data: List[Dict[str, Any]], t
     """
     
     # 利用可能な施工日付を取得（辞書の出現順で）
-    available_dates = []
-    seen = set()
-    for item in pipe_data:
-        if item['施工日付'] is not None:
-            date_str = str(item['施工日付'])
-            if date_str not in seen:
-                available_dates.append(date_str)
-                seen.add(date_str)
+    available_dates = get_available_dates(pipe_data)
     
     if target_date is None:
         print("利用可能な施工日付:")
