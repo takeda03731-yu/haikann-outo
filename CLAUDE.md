@@ -31,7 +31,9 @@ python main.py
   - 語: `tyokkann`/`tankan`=直管/短管, `katauke`/`ryouuke`=片受/両受, `vb`=縦曲り, `hb`=横曲り, `st`/`ed`=縦曲り開始/終了, `raina`=ライナ。末尾は方向コード。
   - `ab`/`ba`、`up`/`down`、`gx`/`ns` で形が似た関数が大量にあり、重複が多い。
   - `choose_zairyou_no`、`name_sokutenn`、`flat_line*`、`haikann_line*` が材料No・測点・寸法線の補助描画。
-- **`constants.py`**: Excelパスのみ。
+- **`constants.py`**: Excelパス、DXF出力先、.jww保存フォルダ名、JWCADパス。
+- **`run_app.py`**: デスクトップ起動用ランチャー。main.py を runpy で実行し、得た `doc` を `jww_writer.save_jww` でデスクトップ「配管長略図」フォルダに `施工日付.jww` として保存→JWCADで開く。
+- **`jww_writer.py`**: ezdxf の doc を .jww に直接書き出す（LINE/CIRCLE/ARC/TEXT のみ対応、座標はDXF÷1,000,000）。`jww_template.jww`（JWCADが保存した.jwwから図形を除いたヘッダ部）を先頭に使う。新しい図形種別（回転文字・ポリライン等）を部品に使う場合はここにも対応が必要。
 
 ## 注意点
 
