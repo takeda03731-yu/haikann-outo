@@ -6103,7 +6103,7 @@ for i, item in enumerate(filtered_data):
     elif (
         'PE' in name
         and '挿し口付' in name
-        and '丁字管' in name
+        and 'T字管' in name
         and '空気弁付消火栓' in name
     ):
         if item['方向'] == 'BB':
@@ -6156,7 +6156,7 @@ for i, item in enumerate(filtered_data):
     elif (
         'PE' in name
         and '挿し口付' in name
-        and '丁字管' in name
+        and 'T字管' in name
         and '空気弁' in name
     ):
         if item['方向'] == 'BB':
@@ -6209,7 +6209,7 @@ for i, item in enumerate(filtered_data):
     elif (
         'PE' in name
         and '挿し口付' in name
-        and '丁字管' in name
+        and 'T字管' in name
         and '消火栓' in name
     ):
         if item['方向'] == 'BB':
